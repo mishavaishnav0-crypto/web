@@ -9,7 +9,15 @@ npm test
 npm run build && npm start
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the live address **before building** (see `.env.example`); canonical links, the sitemap and structured data use it.
+## Deploy to Vercel
+
+1. In Vercel choose **Add New > Project** and import this repository.
+2. Leave the settings as detected (Next.js, root directory `./`).
+3. Press **Deploy**. Every later push to `main` redeploys.
+
+No environment variables are required: canonical links, the sitemap and structured data use the Vercel production domain. To force a different address, set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) and redeploy. On other hosts, set it before building.
+
+## Code
 
 - `lib/catalog.js` – products and prices (single source)
 - `lib/pricing.js` – totals, delivery, promo codes
