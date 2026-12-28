@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CheckoutNav from '@/components/CheckoutNav';
 import Flower from '@/components/Flower';
 import OrderDone from '@/components/OrderDone';
@@ -26,6 +26,7 @@ export default function CheckoutView({ onlinePay }) {
   const [order, setOrder] = useState(null);
   const [busy, setBusy] = useState(false);
   const [payErr, setPayErr] = useState('');
+  const attempt = useRef(null);
 
   // Coming back from PhonePe with the Back button can restore this page mid-payment.
   useEffect(() => {
@@ -78,29 +79,34 @@ export default function CheckoutView({ onlinePay }) {
       accountLabel: user ? 'View my orders' : 'Create an account',
     };
     const record = { date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), count: sums.count, total: sums.total, method };
-    if (pay === 'online') {
-      setBusy(true);
-      try {
-        const { name, phone, email, addr, area, city, pin } = F;
-        const res = await fetch('/api/payments/phonepe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ cart: store.cart, extras, method, customer: { name, phone, email, addr, area, city, pin } }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error);
-        setPending({ no: data.orderId, view, record: { ...record, no: data.orderId, total: data.total } });
+    const online = pay === 'online';
+    const { name, phone, email, addr, area, city, pin } = F;
+    const details = { cart: store.cart, extras, method, customer: { name, phone, email, addr, area, city, pin } };
+    // The same order keeps its id across retries, so a lost reply can't place it twice.
+    const key = JSON.stringify(details);
+    if (attempt.current?.key !== key) attempt.current = { key, id: crypto.randomUUID() };
+    setBusy(true);
+    try {
+      const res = await fetch(online ? '/api/payments/phonepe' : '/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...details, requestId: attempt.current.id }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error);
+      const saved = { ...record, no: data.orderId, total: data.total };
+      if (online) {
+        setPending({ no: data.orderId, view, record: saved });
         window.location.assign(data.redirectUrl);
-      } catch (e) {
-        setPayErr(e instanceof TypeError || !e.message ? 'We couldn’t reach the payment page. Check your connection and try again.' : e.message);
-        setBusy(false);
+        return;
       }
-      return;
+      setOrder({ ...view, no: data.orderId, total: rs(data.total) });
+      finishOrder(saved);
+      window.scrollTo(0, 0);
+    } catch (e) {
+      setPayErr(e instanceof TypeError || !e.message ? 'We couldn’t reach the shop. Check your connection and try again.' : e.message);
     }
-    const no = 'KP-' + Math.floor(1000 + Math.random() * 9000);
-    setOrder({ ...view, no, total: rs(sums.total) });
-    finishOrder({ ...record, no });
-    window.scrollTo(0, 0);
+    setBusy(false);
   };
   const go = (i) => () => {
     setStep(i);
@@ -118,7 +124,7 @@ export default function CheckoutView({ onlinePay }) {
       fields: method === 'home' ? [fld('addr', 'House / street', 'Flat 4, Lake View Apartments', { full: true, ac: 'address-line1' }), fld('area', 'Area', 'Shaktinagar', { ac: 'address-line2' }), fld('city', 'City', 'Udaipur', { ac: 'address-level2' }), fld('pin', 'PIN code', '313001', { im: 'numeric', ac: 'postal-code' })] : [],
       cta: 'Continue to payment', next: () => { if (check(delKeys)) setStep(2); } },
     { title: 'Payment', isPayment: true, summary: onlinePay ? 'UPI, card, net banking or cash' : pickup ? 'Pay at store' : 'Cash on delivery', fields: [],
-      cta: busy ? 'Opening PhonePe…' : (pay === 'online' ? 'Pay ' : 'Place order · ') + rs(sums.total), next: place },
+      cta: busy ? (pay === 'online' ? 'Opening PhonePe…' : 'Placing order…') : (pay === 'online' ? 'Pay ' : 'Place order · ') + rs(sums.total), next: place },
   ];
   const steps = defs.map((d, i) => ({
     ...d, num: NUMS[i], open: step === i, canEdit: i < step, onEdit: go(i), onNext: d.next, hasFields: d.fields.length > 0,

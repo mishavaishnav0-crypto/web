@@ -1,4 +1,5 @@
 import CheckoutView from '@/components/CheckoutView';
+import { dbReady } from '@/lib/db';
 import { phonepeReady } from '@/lib/phonepe';
 
 export const metadata = { title: 'Checkout', robots: { index: false } };
@@ -6,5 +7,5 @@ export const metadata = { title: 'Checkout', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 export default function CheckoutPage() {
-  return <CheckoutView onlinePay={phonepeReady()} />;
+  return <CheckoutView onlinePay={phonepeReady() && dbReady()} />;
 }
