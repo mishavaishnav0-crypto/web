@@ -11,6 +11,16 @@ export default function CartView() {
   const store = useStore();
   const [codeInput, setCodeInput] = useState(null);
   const [msg, setMsg] = useState('');
+  const [leaving, setLeaving] = useState(null);
+
+  // Lets the row slide out before it is removed.
+  const remove = (id) => {
+    setLeaving(id);
+    setTimeout(() => {
+      setQty(id, 0);
+      setLeaving((x) => (x === id ? null : x));
+    }, 200);
+  };
 
   const { extras: ex, user } = store;
   const sums = totals(store.cart, ex, 'home');
@@ -46,7 +56,7 @@ export default function CartView() {
   const hasItems = sums.lines.length > 0;
   const empty = store.ready && !hasItems;
   const countLabel = sums.count ? sums.count + (sums.count === 1 ? ' piece' : ' pieces') : empty ? 'empty for now' : '';
-  const lines = sums.lines.map((l) => ({ ...l, each: rs(l.price), total: rs(l.price * l.qty), inc: () => setQty(l.id, l.qty + 1), dec: () => setQty(l.id, l.qty - 1), remove: () => setQty(l.id, 0) }));
+  const lines = sums.lines.map((l) => ({ ...l, each: rs(l.price), total: rs(l.price * l.qty), inc: () => setQty(l.id, l.qty + 1), dec: () => (l.qty > 1 ? setQty(l.id, l.qty - 1) : remove(l.id)), remove: () => remove(l.id) }));
   const gift = !!ex.gift;
   const toggleGift = () => setExtras({ gift: !gift });
   const note = ex.note || '';
@@ -102,7 +112,7 @@ export default function CartView() {
           <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "20px 24px", background: "#F3EEFB", borderRadius: "24px" }}>
               <span style={{ fontSize: "14px", color: "#5D3C54" }}>
-                {shipMsg}
+                <span key={shipMsg} className="mi-tick">{shipMsg}</span>
               </span>
               <div style={{ height: "6px", borderRadius: "6px", background: "#FFFDFC", overflow: "hidden" }}>
                 <div style={{ height: "100%", width: shipPct, background: "linear-gradient(90deg,#B7A2E3,#E0177A)", borderRadius: "6px", transition: "width .4s" }}>
@@ -110,8 +120,8 @@ export default function CartView() {
               </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", borderTop: "1px solid #F0E3EB" }}>
-              {lines.map((l, i) => (
-                <div key={i} style={{ display: "grid", gridTemplateColumns: "clamp(96px,12vw,130px) minmax(0,1fr)", gap: "clamp(16px,2vw,26px)", padding: "22px 0", borderBottom: "1px solid #F0E3EB", alignItems: "center" }}>
+              {lines.map((l) => (
+                <div key={l.id} className={leaving === l.id ? 'mi-leave' : 'mi-rise'} style={{ display: "grid", gridTemplateColumns: "clamp(96px,12vw,130px) minmax(0,1fr)", gap: "clamp(16px,2vw,26px)", padding: "22px 0", borderBottom: "1px solid #F0E3EB", alignItems: "center" }}>
                   <Link href={l.href} style={{ display: "block", aspectRatio: "4/5", borderRadius: "20px", overflow: "hidden", background: "#F8EEF2", border: "1px solid #F0E3EB" }}>
                     <Image src={l.img} alt={l.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} width={700} height={700} sizes="(max-width: 700px) 100vw, 400px" />
                   </Link>
@@ -129,7 +139,7 @@ export default function CartView() {
                         </span>
                       </div>
                       <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: "21px", color: "#E0177A" }}>
-                        {l.total}
+                        <span key={l.total} className="mi-tick">{l.total}</span>
                       </span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
@@ -138,7 +148,7 @@ export default function CartView() {
                           −
                         </button>
                         <span style={{ minWidth: "28px", textAlign: "center", fontFamily: "var(--serif)", fontSize: "18px" }}>
-                          {l.qty}
+                          <span key={l.qty} className="mi-tick">{l.qty}</span>
                         </span>
                         <button className="hv-blush" onClick={l.inc} aria-label={'Increase ' + l.name} style={{ width: "38px", height: "38px", border: "none", borderRadius: "50%", background: "transparent", color: "#2B1326", fontSize: "16px", cursor: "pointer" }}>
                           +
@@ -168,7 +178,7 @@ export default function CartView() {
                 </span>
               </label>
               {gift && (
-                <textarea aria-label="Gift note" className="field" value={note} onChange={onNote} placeholder="Write your note — we’ll handwrite it for you" rows="2" style={{ width: "100%", resize: "vertical", padding: "14px 18px", border: "1px solid #E6D3DF", borderRadius: "16px", fontFamily: "var(--sans)", fontSize: "15px", color: "#2B1326", background: "#FFFDFC", outline: "none" }}>
+                <textarea aria-label="Gift note" maxLength={250} className="field mi-rise" value={note} onChange={onNote} placeholder="Write your note — we’ll handwrite it for you" rows="2" style={{ width: "100%", resize: "vertical", padding: "14px 18px", border: "1px solid #E6D3DF", borderRadius: "16px", fontFamily: "var(--sans)", fontSize: "15px", color: "#2B1326", background: "#FFFDFC", outline: "none" }}>
                 </textarea>
               )}
             </div>
@@ -178,13 +188,13 @@ export default function CartView() {
               Order summary
             </span>
             <div style={{ display: "flex", gap: "8px" }}>
-              <input className="field" value={code} onChange={onCode} onKeyDown={onCodeKey} placeholder="Promo code" aria-label="Promo code" style={{ flex: "1", minWidth: "0", padding: "14px 18px", border: `1px solid ${codeBd}`, borderRadius: "999px", fontFamily: "var(--sans)", fontSize: "14px", letterSpacing: ".08em", textTransform: "uppercase", color: "#2B1326", background: "#FFFDFC", outline: "none" }} />
+              <input className="field" value={code} onChange={onCode} onKeyDown={onCodeKey} placeholder="Promo code" aria-label="Promo code" aria-invalid={codeBad} style={{ flex: "1", minWidth: "0", padding: "14px 18px", border: `1px solid ${codeBd}`, borderRadius: "999px", fontFamily: "var(--sans)", fontSize: "14px", letterSpacing: ".08em", textTransform: "uppercase", color: "#2B1326", background: "#FFFDFC", outline: "none" }} />
               <button className="hv-pink" onClick={applyCode} style={{ border: "none", background: "#2B1326", color: "#FFFDFC", padding: "0 22px", borderRadius: "999px", fontFamily: "var(--sans)", fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", cursor: "pointer" }}>
                 Apply
               </button>
             </div>
             <span style={{ fontSize: "13px", color: codeFg, marginTop: "-6px" }}>
-              {codeMsg}
+              <span key={codeMsg} className="mi-tick">{codeMsg}</span>
             </span>
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", color: "#5D3C54", paddingTop: "6px", borderTop: "1px solid #EEDDE7" }}>
               <div style={{ display: "flex", justifyContent: "space-between", paddingTop: "12px" }}>
@@ -229,7 +239,7 @@ export default function CartView() {
                 Total
               </span>
               <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: "32px", color: "#E0177A" }}>
-                {t.total}
+                <span key={t.total} className="mi-tick">{t.total}</span>
               </span>
             </div>
             <Link className="hv-dark" href={checkoutHref} style={{ display: "block", textAlign: "center", background: "#E0177A", color: "#FFFDFC", padding: "19px", borderRadius: "999px", fontSize: "12px", letterSpacing: ".26em", textTransform: "uppercase", boxShadow: "0 14px 30px -14px rgba(224,23,122,.7)" }}>

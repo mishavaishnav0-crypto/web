@@ -221,7 +221,7 @@ export default function AccountView({ initialMode, next }) {
                     Create account
                   </button>
                 </div>
-                <div style={{ display: "flex", flexDirection: "column" }}>
+                <div key={head.title} className="mi-rise" style={{ display: "flex", flexDirection: "column" }}>
                   <span style={{ fontFamily: "var(--script)", fontSize: "clamp(46px,5vw,60px)", color: "#E0177A", lineHeight: ".95" }}>
                     {head.script}
                   </span>
@@ -242,7 +242,7 @@ export default function AccountView({ initialMode, next }) {
                         </span>
                       </span>
                       <span style={{ position: "relative", display: "block" }}>
-                        <input className="field" type={f.type} value={f.value} onChange={f.onChange} placeholder={f.ph} autoComplete={f.ac} style={{ width: "100%", padding: "16px 20px", paddingRight: f.pr, border: `1px solid ${f.bd}`, borderRadius: "16px", background: "#FFFDFC", fontFamily: "var(--sans)", fontSize: "15px", color: "#2B1326", outline: "none" }} />
+                        <input className="field" aria-invalid={!!f.err} type={f.type} value={f.value} onChange={f.onChange} placeholder={f.ph} autoComplete={f.ac} style={{ width: "100%", padding: "16px 20px", paddingRight: f.pr, border: `1px solid ${f.bd}`, borderRadius: "16px", background: "#FFFDFC", fontFamily: "var(--sans)", fontSize: "15px", color: "#2B1326", outline: "none" }} />
                         {f.isPass && (
                           <button type="button" onClick={togglePass} style={{ position: "absolute", right: "8px", top: "50%", transform: "translateY(-50%)", border: "none", background: "transparent", padding: "10px 12px", fontFamily: "var(--sans)", fontSize: "11px", letterSpacing: ".18em", textTransform: "uppercase", color: "#E0177A", cursor: "pointer" }}>
                             {passLabel}
@@ -287,7 +287,7 @@ export default function AccountView({ initialMode, next }) {
                     {cta}
                   </button>
                   {msg && (
-                    <span style={{ textAlign: "center", fontSize: "14px", color: "#7A5BC4", background: "#F3EEFB", borderRadius: "14px", padding: "12px 16px" }}>
+                    <span key={msg} className="mi-rise" style={{ textAlign: "center", fontSize: "14px", color: "#7A5BC4", background: "#F3EEFB", borderRadius: "14px", padding: "12px 16px" }}>
                       {msg}
                     </span>
                   )}

@@ -20,7 +20,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={[bodoni, pinyon, cinzel, jost].map((f) => f.variable).join(' ')}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={[bodoni, pinyon, cinzel, jost].map((f) => f.variable).join(' ')}>
       <body>{children}</body>
     </html>
   );

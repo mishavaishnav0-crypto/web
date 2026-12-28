@@ -78,8 +78,8 @@ export function Marquee() {
 export function GardenEdit() {
   return (
     <section style={{ padding: "0 12px" }}>
-      <div style={{ background: "#FBF1F5", borderRadius: "32px", padding: "clamp(60px,7vw,110px) 5vw", position: "relative", overflow: "hidden" }}>
-        <div style={{ maxWidth: "1300px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "clamp(18px,2vw,26px)", alignItems: "center" }}>
+      <div style={{ background: "#FBF1F5", borderRadius: "32px", padding: "clamp(60px,7vw,110px) 5vw", position: "relative", overflow: "clip" }}>
+        <div className="reveal-kids" style={{ maxWidth: "1300px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "clamp(18px,2vw,26px)", alignItems: "center" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "22px", paddingRight: "2vw" }}>
             <span style={{ alignSelf: "flex-start", fontSize: "11px", letterSpacing: ".28em", textTransform: "uppercase", background: "#FFFDFC", color: "#E0177A", padding: "9px 16px", borderRadius: "999px" }}>
               The Garden Edit
@@ -128,7 +128,7 @@ export function Collections() {
       <div style={{ position: "absolute", right: "0", top: "-20px", width: "90px", height: "90px", pointerEvents: "none", opacity: ".8" }}>
         <Flower veins petals={9} animation="sway 10s ease-in-out infinite" />
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "28px", flexWrap: "wrap", marginBottom: "clamp(36px,4vw,56px)", position: "relative" }}>
+      <div className="reveal" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "28px", flexWrap: "wrap", marginBottom: "clamp(36px,4vw,56px)", position: "relative" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <span style={{ alignSelf: "flex-start", fontSize: "11px", letterSpacing: ".28em", textTransform: "uppercase", background: "#FBF1F5", color: "#E0177A", padding: "9px 16px", borderRadius: "999px" }}>
             The Collections
@@ -147,11 +147,11 @@ export function Collections() {
           From dainty studs to layered chains — every collection carries the same anti-tarnish finish. Tap one to see its newest pieces.
         </p>
       </div>
-      <div className="col-grid" style={{ display: "grid", gridAutoFlow: "dense", gap: "clamp(14px,1.6vw,22px)" }}>
+      <div className="col-grid reveal-kids" style={{ display: "grid", gridAutoFlow: "dense", gap: "clamp(14px,1.6vw,22px)" }}>
         {cats.map((c, i) => (
           <div className="hv-lift" key={i} style={{ position: "relative", gridColumn: c.col, gridRow: c.row, borderRadius: "30px", overflow: "hidden", background: c.tint, transition: "transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s" }}>
             <Link href={c.href} aria-label={c.name} style={{ position: "absolute", inset: "0", display: "block" }}>
-              <Image src={c.img} alt={c.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} width={700} height={700} sizes="(max-width: 700px) 100vw, 400px" />
+              <Image className="hv-zoom" src={c.img} alt={c.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} width={700} height={700} sizes="(max-width: 700px) 100vw, 400px" />
             </Link>
             <div style={{ position: "absolute", inset: "0", background: "linear-gradient(180deg,rgba(43,19,38,0) 62%,rgba(120,10,70,.75) 100%)", pointerEvents: "none" }}>
             </div>
@@ -171,7 +171,7 @@ export function Collections() {
                 </span>
               </div>
               <Link className="hv-pink" href={c.href} style={{ pointerEvents: "auto", flex: "0 0 auto", width: "50px", height: "50px", borderRadius: "50%", background: "#FFFDFC", color: "#E0177A", display: "grid", placeItems: "center", fontSize: "18px" }}>
-                →
+                <span className="mi-arrow">→</span>
               </Link>
             </div>
           </div>
@@ -184,7 +184,7 @@ export function Collections() {
 export function AntiTarnishPromise() {
   return (
     <section style={{ padding: "0 12px" }}>
-      <div style={{ background: "#F3EEFB", borderRadius: "32px", padding: "clamp(70px,8vw,110px) 5vw", position: "relative", overflow: "hidden" }}>
+      <div style={{ background: "#F3EEFB", borderRadius: "32px", padding: "clamp(70px,8vw,110px) 5vw", position: "relative", overflow: "clip" }}>
         <div style={{ position: "absolute", left: "-60px", bottom: "-60px", width: "240px", height: "240px", pointerEvents: "none" }}>
           <Flower veins petals={10} animation="spin 160s linear infinite" />
         </div>
@@ -196,8 +196,8 @@ export function AntiTarnishPromise() {
             </span>
             {' '}promise
           </h2>
-          <div style={{ width: "100%", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))", gap: "20px" }}>
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "14px", padding: "40px 30px", background: "#FFFDFC", borderRadius: "28px", boxShadow: "0 20px 50px -34px rgba(110,70,180,.45)" }}>
+          <div className="reveal-kids" style={{ width: "100%", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))", gap: "20px" }}>
+            <div className="hv-lift" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "14px", padding: "40px 30px", background: "#FFFDFC", borderRadius: "28px", boxShadow: "0 20px 50px -34px rgba(110,70,180,.45)" }}>
               <span style={{ width: "64px", height: "64px", borderRadius: "50%", display: "grid", placeItems: "center", background: "#FDE3EE", color: "#E0177A", fontFamily: "var(--display)", fontSize: "20px" }}>
                 I
               </span>
@@ -208,7 +208,7 @@ export function AntiTarnishPromise() {
                 A protective finish keeps the gold tone warm and bright, wear after wear.
               </span>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "14px", padding: "40px 30px", background: "#FFFDFC", borderRadius: "28px", boxShadow: "0 20px 50px -34px rgba(110,70,180,.45)" }}>
+            <div className="hv-lift" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "14px", padding: "40px 30px", background: "#FFFDFC", borderRadius: "28px", boxShadow: "0 20px 50px -34px rgba(110,70,180,.45)" }}>
               <span style={{ width: "64px", height: "64px", borderRadius: "50%", display: "grid", placeItems: "center", background: "#FFE6E1", color: "#D9533F", fontFamily: "var(--display)", fontSize: "20px" }}>
                 II
               </span>
@@ -219,7 +219,7 @@ export function AntiTarnishPromise() {
                 Stack it, layer it, live in it — from college mornings to wedding nights.
               </span>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "14px", padding: "40px 30px", background: "#FFFDFC", borderRadius: "28px", boxShadow: "0 20px 50px -34px rgba(110,70,180,.45)" }}>
+            <div className="hv-lift" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "14px", padding: "40px 30px", background: "#FFFDFC", borderRadius: "28px", boxShadow: "0 20px 50px -34px rgba(110,70,180,.45)" }}>
               <span style={{ width: "64px", height: "64px", borderRadius: "50%", display: "grid", placeItems: "center", background: "#ECE4FA", color: "#7A5BC4", fontFamily: "var(--display)", fontSize: "20px" }}>
                 III
               </span>
@@ -240,7 +240,7 @@ export function AntiTarnishPromise() {
 export function InstagramCta() {
   return (
     <section style={{ maxWidth: "1440px", margin: "0 auto", padding: "clamp(80px,9vw,130px) 5vw clamp(40px,5vw,60px)" }}>
-      <div style={{ position: "relative", overflow: "hidden", borderRadius: "32px", background: "#E0177A", color: "#FFFDFC", padding: "clamp(48px,6vw,80px) clamp(28px,5vw,72px)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", gap: "40px", alignItems: "center" }}>
+      <div className="reveal" style={{ position: "relative", overflow: "hidden", borderRadius: "32px", background: "#E0177A", color: "#FFFDFC", padding: "clamp(48px,6vw,80px) clamp(28px,5vw,72px)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", gap: "40px", alignItems: "center" }}>
         <div style={{ position: "absolute", right: "-50px", top: "-50px", width: "230px", height: "230px", pointerEvents: "none", opacity: ".7" }}>
           <Flower veins colors={['#FFFDFC', '#FFD3CA']} animation="spin 120s linear infinite" />
         </div>

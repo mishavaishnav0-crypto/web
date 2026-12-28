@@ -18,7 +18,7 @@ export default function Hero() {
           <Flower veins petals={10} colors={['#FFFDFC', '#FFD3CA']} animation="spin 160s linear infinite" />
         </div>
         <Header variant="hero" />
-        <div style={{ position: "relative", zIndex: "1", flex: "1", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "30px 6vw 60px" }}>
+        <div className="mi-stagger" style={{ position: "relative", zIndex: "1", flex: "1", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "30px 6vw 60px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "16px", fontFamily: "var(--display)", fontSize: "12px", letterSpacing: ".34em" }}>
             <span style={{ width: "40px", height: "1px", background: "#FFFDFC" }}>
             </span>

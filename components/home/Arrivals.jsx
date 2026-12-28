@@ -24,13 +24,13 @@ export default function Arrivals() {
     setProg(max > 0 ? el.scrollLeft / max : 1);
   }, []);
   useEffect(() => {
-    trackRef.current?.scrollTo({ left: 0 });
+    trackRef.current?.scrollTo({ left: 0, behavior: 'instant' });
     onScroll();
   }, [tab, onScroll]);
   const scroll = (dir) => {
     const el = trackRef.current;
     const card = el?.querySelector('article');
-    el?.scrollBy({ left: dir * (card ? card.offsetWidth + 24 : 320), behavior: 'smooth' });
+    el?.scrollBy({ left: dir * (card ? card.offsetWidth + 24 : 320) });
   };
   const prev = () => scroll(-1);
   const next = () => scroll(1);
@@ -55,12 +55,12 @@ export default function Arrivals() {
 
   return (
     <>
-      <section id="new" style={{ position: "relative", padding: "clamp(50px,6vw,90px) 0 clamp(80px,9vw,130px)", overflow: "hidden" }}>
+      <section id="new" style={{ position: "relative", padding: "clamp(50px,6vw,90px) 0 clamp(80px,9vw,130px)", overflow: "clip" }}>
         <div style={{ position: "absolute", right: "4vw", top: "20px", width: "150px", height: "150px", pointerEvents: "none" }}>
           <Flower veins petals={7} />
         </div>
         <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "0 5vw" }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginBottom: "36px" }}>
+          <div className="reveal" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginBottom: "36px" }}>
             <span style={{ fontFamily: "var(--display)", fontSize: "12px", letterSpacing: ".34em", color: "#9C6E8E" }}>
               Just Landed
             </span>
@@ -81,17 +81,17 @@ export default function Arrivals() {
             </div>
             <div style={{ display: "flex", gap: "10px" }}>
               <button className="hv-pink" onClick={prev} aria-label="Previous" style={{ width: "54px", height: "54px", borderRadius: "50%", border: "1px solid #E6D3DF", background: "#FFFDFC", color: "#2B1326", fontSize: "20px", cursor: "pointer" }}>
-                ←
+                <span className="mi-arrow back">←</span>
               </button>
               <button className="hv-pink" onClick={next} aria-label="Next" style={{ width: "54px", height: "54px", borderRadius: "50%", border: "none", background: "#2B1326", color: "#FFFDFC", fontSize: "20px", cursor: "pointer" }}>
-                →
+                <span className="mi-arrow">→</span>
               </button>
             </div>
           </div>
         </div>
-        <div ref={trackRef} onScroll={onScroll} style={{ display: "flex", gap: "24px", overflowX: "auto", scrollSnapType: "x mandatory", scrollbarWidth: "none", padding: "8px 5vw 24px", scrollPaddingLeft: "5vw" }}>
+        <div ref={trackRef} className="track mi-stagger" onScroll={onScroll} style={{ display: "flex", gap: "24px", overflowX: "auto", scrollSnapType: "x mandatory", scrollbarWidth: "none", padding: "8px 5vw 24px", scrollPaddingLeft: "5vw" }}>
           {products.map((p, i) => (
-            <article key={i} style={{ flex: "0 0 clamp(240px,24vw,330px)", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: "16px", background: "#FFFDFC", border: "1px solid #F0E3EB", borderRadius: "28px", padding: "12px 12px 22px", boxShadow: "0 18px 40px -28px rgba(160,30,100,.35)" }}>
+            <article key={tab + p.id} className="hv-lift" style={{ flex: "0 0 clamp(240px,24vw,330px)", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: "16px", background: "#FFFDFC", border: "1px solid #F0E3EB", borderRadius: "28px", padding: "12px 12px 22px", boxShadow: "0 18px 40px -28px rgba(160,30,100,.35)" }}>
               <div style={{ position: "relative", aspectRatio: "4/5", borderRadius: "20px", overflow: "hidden", background: "#F8EEF2" }}>
                 <Link href={p.href} style={{ display: "block", width: "100%", height: "100%" }}>
                   <Image className="hv-zoom" src={p.img} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 1s ease" }} width={700} height={700} sizes="(max-width: 700px) 100vw, 400px" />
@@ -100,7 +100,7 @@ export default function Arrivals() {
                   New
                 </span>
                 <button onClick={p.onLike} aria-label="Wishlist" aria-pressed={p.heart === '♥'} style={{ position: "absolute", right: "12px", top: "12px", width: "42px", height: "42px", borderRadius: "50%", border: "none", background: "#FFFDFC", color: "#E0177A", fontSize: "18px", cursor: "pointer", display: "grid", placeItems: "center", boxShadow: "0 6px 16px rgba(43,19,38,.12)" }}>
-                  {p.heart}
+                  <span key={p.heart} className="mi-heart">{p.heart}</span>
                 </button>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px", textAlign: "center", padding: "0 8px" }}>
@@ -115,7 +115,7 @@ export default function Arrivals() {
                 </span>
               </div>
               <button className="hv-pink" onClick={p.onAdd} style={{ margin: "0 8px", border: "1px solid #2B1326", background: "transparent", color: "#2B1326", padding: "13px", borderRadius: "999px", fontFamily: "var(--sans)", fontSize: "11px", letterSpacing: ".24em", textTransform: "uppercase", cursor: "pointer" }}>
-                {p.cta}
+                <span key={p.cta} className="mi-tick">{p.cta}</span>
               </button>
             </article>
           ))}
@@ -126,7 +126,7 @@ export default function Arrivals() {
             </div>
           </div>
           <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: "16px", color: "#9C6E8E" }}>
-            {countLabel}
+            <span key={countLabel} className="mi-tick">{countLabel}</span>
           </span>
         </div>
       </section>

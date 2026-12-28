@@ -56,7 +56,7 @@ export default function ProductView({ id }) {
     ['Details', p.details + '. Each piece is hand-picked in Udaipur and checked before it leaves the store.'],
     ['Anti-tarnish care', 'Keep it away from perfume, sanitiser and water to keep the glow longer. Wipe gently with a soft dry cloth and store it in its pouch.'],
     ['Delivery & exchange', 'Free delivery on bags over ₹499, otherwise ₹49. Pick up free from our Shaktinagar store. Exchange within 7 days with the original packaging.'],
-  ].map(([title, body], i) => ({ title, body, open: open === i, sign: open === i ? '−' : '+', onClick: () => setOpen(open === i ? -1 : i) }));
+  ].map(([title, body], i) => ({ title, body, open: open === i, onClick: () => setOpen(open === i ? -1 : i) }));
   const look = CATEGORIES.map((_, c) => c).filter((c) => c !== p.ci).map((c) => {
     const l = inCat(c);
     return card(l[(p.i * 3 + c) % l.length]);
@@ -108,7 +108,7 @@ export default function ProductView({ id }) {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "12px" }}>
               {views.map((v, i) => (
-                <button key={i} onClick={v.onClick} style={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "6px 6px 10px", border: `1px solid ${v.bd}`, borderRadius: "22px", background: "#FFFDFC", cursor: "pointer", fontFamily: "var(--sans)" }}>
+                <button className="mi-option" key={i} onClick={v.onClick} style={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "6px 6px 10px", border: `1px solid ${v.bd}`, borderRadius: "22px", background: "#FFFDFC", cursor: "pointer", fontFamily: "var(--sans)" }}>
                   <span style={{ display: "block", width: "100%", aspectRatio: "1", borderRadius: "16px", overflow: "hidden", background: "#F8EEF2" }}>
                     <Image src={p.img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transform: `scale(${v.s})`, transformOrigin: v.o }} width={700} height={700} sizes="(max-width: 700px) 100vw, 400px" />
                   </span>
@@ -155,17 +155,17 @@ export default function ProductView({ id }) {
                   −
                 </button>
                 <span style={{ minWidth: "34px", textAlign: "center", fontFamily: "var(--serif)", fontSize: "20px" }}>
-                  {qty}
+                  <span key={qty} className="mi-tick">{qty}</span>
                 </span>
                 <button className="hv-blush" onClick={inc} aria-label="Increase" style={{ width: "44px", height: "44px", border: "none", borderRadius: "50%", background: "transparent", color: "#2B1326", fontSize: "18px", cursor: "pointer" }}>
                   +
                 </button>
               </div>
               <button className="hv-dark" onClick={add} style={{ flex: "1 1 200px", border: "none", background: "#E0177A", color: "#FFFDFC", padding: "18px 28px", borderRadius: "999px", fontFamily: "var(--sans)", fontSize: "12px", letterSpacing: ".26em", textTransform: "uppercase", cursor: "pointer", boxShadow: "0 14px 30px -14px rgba(224,23,122,.7)" }}>
-                Add to bag · {lineTotal}
+                <span key={toast + lineTotal} className="mi-tick">{toast ? 'Added ✦' : 'Add to bag · ' + lineTotal}</span>
               </button>
               <button className="hv-outline" onClick={like} aria-label="Wishlist" aria-pressed={!!store.liked[p.id]} style={{ width: "54px", height: "54px", borderRadius: "50%", border: "1px solid #E6D3DF", background: "#FFFDFC", color: "#E0177A", fontSize: "20px", cursor: "pointer" }}>
-                {heart}
+                <span key={heart} className="mi-heart">{heart}</span>
               </button>
             </div>
             <button className="hv-dark" onClick={buy} style={{ border: "1px solid #2B1326", background: "transparent", color: "#2B1326", padding: "17px 28px", borderRadius: "999px", fontFamily: "var(--sans)", fontSize: "12px", letterSpacing: ".26em", textTransform: "uppercase", cursor: "pointer" }}>
@@ -202,12 +202,12 @@ export default function ProductView({ id }) {
                 <div key={i} style={{ borderBottom: "1px solid #F0E3EB" }}>
                   <button aria-expanded={a.open} onClick={a.onClick} style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 0", border: "none", background: "transparent", cursor: "pointer", fontFamily: "var(--serif)", fontSize: "20px", color: "#2B1326", textAlign: "left" }}>
                     {a.title}
-                    <span style={{ fontFamily: "var(--sans)", fontSize: "20px", color: "#E0177A" }}>
-                      {a.sign}
+                    <span aria-hidden="true" className="mi-sign" style={{ fontFamily: "var(--sans)", fontSize: "20px", color: "#E0177A" }}>
+                      +
                     </span>
                   </button>
                   {a.open && (
-                    <p style={{ margin: "0 0 22px", fontSize: "15px", lineHeight: "1.8", fontWeight: "300", color: "#5D3C54", textWrap: "pretty" }}>
+                    <p className="mi-rise" style={{ margin: "0 0 22px", fontSize: "15px", lineHeight: "1.8", fontWeight: "300", color: "#5D3C54", textWrap: "pretty" }}>
                       {a.body}
                     </p>
                   )}
@@ -216,7 +216,7 @@ export default function ProductView({ id }) {
             </div>
           </div>
         </div>
-        <section style={{ marginTop: "clamp(80px,9vw,130px)", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,60px)", background: "#FBF1F5", borderRadius: "32px", position: "relative", overflow: "hidden" }}>
+        <section className="reveal" style={{ marginTop: "clamp(80px,9vw,130px)", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,60px)", background: "#FBF1F5", borderRadius: "32px", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", right: "-50px", top: "-50px", width: "200px", height: "200px", pointerEvents: "none" }}>
             <Flower petals={9} />
           </div>
