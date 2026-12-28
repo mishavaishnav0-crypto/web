@@ -31,9 +31,51 @@ Orders are saved in Postgres, in one `orders` table (`db/schema.sql`). **Checkou
 2. Open the database's SQL editor and run the contents of `db/schema.sql`. Or put `DATABASE_URL` in `.env.local` and run `npm run db:setup`.
 3. Redeploy.
 
-New orders have the status `new`. Pack only those: `awaiting_payment` and `payment_failed` have not been paid. Move an order on by editing its status to `packed`, `shipped`, `completed` or `cancelled`.
-
 To include the database tests, run `TEST_DATABASE_URL=postgres://... npm test` with a throwaway database.
+
+## Orders dashboard
+
+Set `ADMIN_PASSWORD` (at least 12 characters) in Vercel and redeploy, then open `/admin`. It lists orders and moves them from new to packed, shipped and completed. Completing a cash order also marks the cash as received. Changing the password signs everyone out.
+
+Pack only orders shown as **New**. Orders under **Not paid** have no confirmed payment; **Check payment** asks PhonePe again.
+
+## New order alerts
+
+The shop gets one Gmail and one WhatsApp message for each cash or pay-at-store order, and for each online order once its payment is confirmed. Both are optional. Add the variables in Vercel for Production, redeploy, then press **Send test alert** at the bottom of `/admin`.
+
+**Gmail.** Turn on 2-Step Verification for the Google account, then create a password at https://myaccount.google.com/apppasswords.
+
+| Variable | Value |
+|---|---|
+| `GMAIL_USER` | The Gmail address that sends the alerts |
+| `GMAIL_APP_PASSWORD` | The 16-letter app password. Not the normal password |
+| `ALERT_EMAIL` | Optional. Where alerts go, if not to `GMAIL_USER`. Separate several with commas |
+
+**WhatsApp.** Uses Meta's official WhatsApp Cloud API.
+
+1. At https://developers.facebook.com/apps create an app with **Connect with customers through WhatsApp**.
+2. In **API Setup**, note the **Phone number ID** of the From number and add the shop's number as a To recipient.
+3. In WhatsApp Manager create a **Utility** template named `new_order`, language **English** (`en`), with this body, and wait for approval:
+
+   ```text
+   New order {{1}} from {{2}}.
+   Items: {{3}}
+   Total: {{4}}
+   Delivery: {{5}}
+   Open the shop dashboard to see the details.
+   ```
+4. In Business Settings > **System users**, create a user, assign it the app and the WhatsApp account, and generate a token with `whatsapp_business_messaging`. The token from API Setup expires quickly, so don't use it here.
+
+| Variable | Value |
+|---|---|
+| `WHATSAPP_TOKEN` | The system user's token. Keep it secret |
+| `WHATSAPP_PHONE_ID` | The Phone number ID, not the phone number |
+| `WHATSAPP_TO` | Optional. Who gets the alert, with country code. Default: the shop phone in `lib/site.js` |
+| `WHATSAPP_TEMPLATE`, `WHATSAPP_TEMPLATE_LANG` | Optional. Defaults `new_order` and `en` |
+
+## Policies
+
+The contact, delivery, refund, terms and privacy pages are in `lib/policies.js`. Shop contact details are in `lib/site.js`.
 
 ## Payments (PhonePe)
 
@@ -52,6 +94,6 @@ Until all four and `DATABASE_URL` are set, checkout offers only cash on delivery
 
 ## Not live-ready yet
 
-- The shop isn't messaged about new orders; check the `orders` table.
-- If a customer pays and closes the browser before returning to the site, the order stays `awaiting_payment`. Check those against the PhonePe dashboard.
-- Sign-in is a demo; passwords are not checked.
+- Alerts are tried twice at most, then logged as `[alerts]`. `/admin` always has every order.
+- If a customer pays and closes the browser before returning to the site, the order stays under **Not paid**, with no alert, until someone presses **Check payment**.
+- Customer sign-in is a demo; passwords are not checked. The profile shows orders placed in that browser, with their live status, so they don't follow the customer to another device.

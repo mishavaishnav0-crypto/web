@@ -1,3 +1,5 @@
+import PolicyLinks from '@/components/PolicyLinks';
+
 export default function MiniFooter() {
   return (
     <footer style={{ padding: "clamp(50px,6vw,80px) 5vw 32px", display: "flex", flexDirection: "column", alignItems: "center", gap: "18px", textAlign: "center" }}>
@@ -10,6 +12,7 @@ export default function MiniFooter() {
           Shaktinagar, Udaipur
         </em>
       </span>
+      <PolicyLinks />
       <span style={{ fontSize: "11px", letterSpacing: ".2em", textTransform: "uppercase", color: "#9C6E8E" }}>
         © 2026 · Anti-tarnish ✦ Made to glow
       </span>

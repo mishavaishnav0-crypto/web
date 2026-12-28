@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function Toast({ message }) {
   if (!message) return null;
   return (
-    <div key={message} className="toast" role="status" style={{ position: "fixed", left: "50%", bottom: "28px", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: "18px", background: "#2B1326", color: "#FFFDFC", padding: "10px 10px 10px 24px", borderRadius: "999px", fontSize: "13px", letterSpacing: ".04em", zIndex: "20", boxShadow: "0 14px 40px rgba(43,19,38,.25)", maxWidth: "calc(100vw - 32px)" }}>
+    <div key={message} className="toast" role="status" style={{ position: "fixed", left: "16px", right: "16px", bottom: "max(20px, env(safe-area-inset-bottom))", width: "fit-content", margin: "0 auto", display: "flex", alignItems: "center", gap: "18px", background: "#2B1326", color: "#FFFDFC", padding: "10px 10px 10px 24px", borderRadius: "28px", fontSize: "13px", letterSpacing: ".04em", zIndex: "20", boxShadow: "0 14px 40px rgba(43,19,38,.25)" }}>
       <span>
         {message}
       </span>

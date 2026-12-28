@@ -1,7 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Flower from '@/components/Flower';
+import PolicyLinks from '@/components/PolicyLinks';
 import { CATEGORIES, byId, inCat } from '@/lib/catalog';
+import { SHOP } from '@/lib/site';
 
 const NUMS = ['I', 'II', 'III', 'IV', 'V'];
 const TINTS = ['#F8E6EE', '#F3EEFB', '#FFEDE9', '#F8E6EE', '#F3EEFB'];
@@ -308,11 +310,15 @@ export function SiteFooter() {
           <a href="https://instagram.com/k_pop_imitation_shop" style={{ color: "#5D3C54" }}>
             Instagram
           </a>
-          <span>
-            DM us to order
-          </span>
+          <a href={'tel:+91' + SHOP.phone} style={{ color: "#5D3C54" }}>
+            {SHOP.phoneText}
+          </a>
+          <a href={'mailto:' + SHOP.email} style={{ color: "#5D3C54" }}>
+            {SHOP.email}
+          </a>
         </div>
       </div>
+      <div style={{ marginTop: "clamp(36px,4vw,60px)" }}><PolicyLinks /></div>
       <div style={{ maxWidth: "1340px", margin: "clamp(50px,6vw,90px) auto 0", display: "flex", alignItems: "center", justifyContent: "center", gap: ".1em", flexWrap: "wrap", overflow: "hidden" }}>
         <span style={{ fontFamily: "var(--display)", fontWeight: "700", fontSize: "clamp(44px,12vw,200px)", lineHeight: ".9", color: "transparent", WebkitTextStroke: "1px #B7A2E3", letterSpacing: ".04em" }}>
           K·POP

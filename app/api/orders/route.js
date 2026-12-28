@@ -1,3 +1,5 @@
+import { after } from 'next/server';
+import { alertShop } from '@/lib/alerts';
 import { dbReady, saveOrder } from '@/lib/db';
 import { OrderError, parseOrder } from '@/lib/order';
 import { fail, newOrderNo, ownOrigin } from '@/lib/request';
@@ -20,6 +22,8 @@ export async function POST(req) {
   }
   try {
     const saved = await saveOrder({ orderNo: newOrderNo(), order, payment: order.method === 'pickup' ? 'store' : 'cod', requestId });
+    // Runs once the customer has their answer, so a slow alert never holds up checkout.
+    if (saved.created) after(() => alertShop(saved.order_no));
     return Response.json({ orderId: saved.order_no, total: saved.total });
   } catch (e) {
     console.error('[orders] save:', e.message);

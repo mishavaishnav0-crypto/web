@@ -154,7 +154,7 @@ export default function CartView() {
                           +
                         </button>
                       </div>
-                      <button className="hv-pink-text" onClick={l.remove} style={{ border: "none", background: "transparent", padding: "8px 0", fontFamily: "var(--sans)", fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "#9C6E8E", cursor: "pointer", borderBottom: "1px solid #E6D3DF" }}>
+                      <button className="hv-pink-text tap" onClick={l.remove} style={{ border: "none", background: "transparent", padding: "8px 0", fontFamily: "var(--sans)", fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "#9C6E8E", cursor: "pointer", borderBottom: "1px solid #E6D3DF" }}>
                         Remove
                       </button>
                     </div>

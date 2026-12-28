@@ -6,6 +6,7 @@ import { useState } from 'react';
 import Flower from '@/components/Flower';
 import Toast from '@/components/Toast';
 import { CATEGORIES, byId, inCat, products } from '@/lib/catalog';
+import { DELIVERY_TIME } from '@/lib/site';
 import { FREE_DELIVERY_FROM, rs } from '@/lib/pricing';
 import { addToCart, toggleLike, useStore } from '@/lib/store';
 import { useToast } from '@/lib/useToast';
@@ -55,7 +56,7 @@ export default function ProductView({ id }) {
   const acc = [
     ['Details', p.details + '. Each piece is hand-picked in Udaipur and checked before it leaves the store.'],
     ['Anti-tarnish care', 'Keep it away from perfume, sanitiser and water to keep the glow longer. Wipe gently with a soft dry cloth and store it in its pouch.'],
-    ['Delivery & exchange', 'Free delivery on bags over ₹499, otherwise ₹49. Pick up free from our Shaktinagar store. Exchange within 7 days with the original packaging.'],
+    ['Delivery & returns', 'Free delivery on bags of ₹499 or more, otherwise ₹49. Pick up free from our Shaktinagar store. No returns or exchanges for a change of mind. If your piece arrives damaged or wrong, tell us within 48 hours for a free replacement or refund.'],
   ].map(([title, body], i) => ({ title, body, open: open === i, onClick: () => setOpen(open === i ? -1 : i) }));
   const look = CATEGORIES.map((_, c) => c).filter((c) => c !== p.ci).map((c) => {
     const l = inCat(c);
@@ -73,7 +74,7 @@ export default function ProductView({ id }) {
   return (
     <>
       <main style={{ maxWidth: "1340px", margin: "0 auto", padding: "28px 5vw 0" }}>
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "#9C6E8E", marginBottom: "28px" }}>
+        <div className="crumbs" style={{ display: "flex", gap: "10px", flexWrap: "wrap", fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "#9C6E8E", marginBottom: "28px" }}>
           <Link href="/" style={{ color: "#9C6E8E" }}>
             Home
           </Link>
@@ -190,7 +191,7 @@ export default function ProductView({ id }) {
                 </span>
                 <span style={{ fontSize: "14px", lineHeight: "1.5", color: "#5D3C54" }}>
                   <strong style={{ fontWeight: "500", color: "#2B1326" }}>
-                    Delivered in 3–5 days
+                    Delivered in {DELIVERY_TIME}
                   </strong>
                   <br />
                   {shipNote}
@@ -260,7 +261,7 @@ export default function ProductView({ id }) {
                 {catLower}
               </em>
             </h2>
-            <Link href="/#new" style={{ fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", color: "#2B1326", borderBottom: "1px solid #E0177A", paddingBottom: "4px" }}>
+            <Link className="tap" href="/#new" style={{ fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", color: "#2B1326", borderBottom: "1px solid #E0177A", paddingBottom: "4px" }}>
               View all
             </Link>
           </div>

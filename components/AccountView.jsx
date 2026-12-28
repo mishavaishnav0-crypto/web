@@ -4,13 +4,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Flower from '@/components/Flower';
-import { rs } from '@/lib/pricing';
+import ProfileView from '@/components/ProfileView';
 import { bagCount, setUser, useStore } from '@/lib/store';
 
 const NEXT = { checkout: '/checkout', cart: '/cart' };
 const tab = (on) => ({ bg: on ? '#E0177A' : 'transparent', fg: on ? '#FFFDFC' : '#5D3C54', sh: on ? '0 8px 20px -8px rgba(224,23,122,.6)' : 'none' });
 
-export default function AccountView({ initialMode, next }) {
+export default function AccountView({ initialMode, next, tab: profileTab }) {
   const store = useStore();
   const router = useRouter();
   const timer = useRef(null);
@@ -26,7 +26,6 @@ export default function AccountView({ initialMode, next }) {
   const isUp = up;
   const isIn = !up;
   const nextUrl = Object.hasOwn(NEXT, next ?? '') ? NEXT[next] : null;
-  const user = store.user || {};
   const bag = bagCount(store);
   const set = (k) => (e) => {
     const v = e.target.value;
@@ -86,15 +85,10 @@ export default function AccountView({ initialMode, next }) {
   const switchMode = go(up ? 'signin' : 'signup');
   const tabIn = tab(!up);
   const tabUp = tab(up);
-  const signOut = () => setUser(null);
   const togglePass = () => setShow((s) => !s);
   const passLabel = show ? 'Hide' : 'Show';
   const toggleWa = () => setWa((w) => !w);
   const forgot = () => setMsg(F.email ? 'A reset link is on its way to ' + F.email : 'Enter your email above and we’ll send a reset link');
-  const showProfile = !!store.user && !msg;
-  const showForm = !showProfile;
-  const orders = store.orders.map((o) => ({ no: o.no, meta: o.date + ' · ' + o.count + (o.count === 1 ? ' piece' : ' pieces') + ' · ' + (o.method === 'pickup' ? 'Store pickup' : 'Home delivery'), total: rs(o.total), status: o.method === 'pickup' ? 'Ready for pickup' : 'Packed' }));
-  const noOrders = !orders.length;
   const toCheckout = next === 'checkout';
   const art = up ? { script: 'join the glow', title: 'Members hear about new drops first.' } : { script: 'welcome back', title: 'Gold that stays golden — and a bag that remembers you.' };
   const head = up
@@ -108,6 +102,8 @@ export default function AccountView({ initialMode, next }) {
   const switchText = up ? 'Already have an account?' : 'New to K·POP?';
   const switchLink = up ? 'Sign in' : 'Create an account';
 
+  // The welcome message shows briefly before moving on to the bag or checkout.
+  if (store.user && !msg) return <ProfileView tab={profileTab} />;
   return (
     <div className="auth-grid" style={{ minHeight: "100vh", display: "grid", padding: "12px", gap: "12px" }}>
       <div className="auth-art" style={{ position: "relative", borderRadius: "32px", overflow: "hidden", minHeight: "calc(100vh - 24px)" }}>
@@ -144,7 +140,7 @@ export default function AccountView({ initialMode, next }) {
       </div>
       <div style={{ display: "flex", flexDirection: "column", padding: "clamp(20px,3vw,40px) clamp(16px,4vw,60px)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px" }}>
-          <Link className="hv-pink-text" href="/" style={{ fontSize: "11px", letterSpacing: ".24em", textTransform: "uppercase", color: "#5D3C54" }}>
+          <Link className="hv-pink-text tap" href="/" style={{ fontSize: "11px", letterSpacing: ".24em", textTransform: "uppercase", color: "#5D3C54" }}>
             ← Back to shop
           </Link>
           <Link className="hv-outline" href="/cart" style={{ fontSize: "11px", letterSpacing: ".24em", textTransform: "uppercase", border: "1px solid #E6D3DF", borderRadius: "999px", padding: "10px 16px", color: "#2B1326" }}>
@@ -153,65 +149,6 @@ export default function AccountView({ initialMode, next }) {
         </div>
         <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(36px,5vw,60px) 0" }}>
           <div style={{ width: "100%", maxWidth: "460px", display: "flex", flexDirection: "column", gap: "26px" }}>
-            {showProfile && (
-              <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-                <div style={{ display: "flex", flexDirection: "column" }}>
-                  <span style={{ fontFamily: "var(--script)", fontSize: "56px", color: "#E0177A", lineHeight: ".95" }}>
-                    hello again,
-                  </span>
-                  <h1 style={{ margin: "0", fontFamily: "var(--serif)", fontWeight: "400", fontSize: "clamp(42px,4.6vw,60px)", lineHeight: "1.02", letterSpacing: "-.02em" }}>
-                    {user.name}
-                  </h1>
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "20px 24px", background: "#FBF1F5", borderRadius: "24px", fontSize: "15px", color: "#5D3C54" }}>
-                  <span>
-                    {user.email}
-                  </span>
-                  <span>
-                    {user.phone}
-                  </span>
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                  <span style={{ fontFamily: "var(--display)", fontSize: "11px", letterSpacing: ".3em", color: "#9C6E8E" }}>
-                    Your orders
-                  </span>
-                  {noOrders && (
-                    <span style={{ fontSize: "15px", fontWeight: "300", color: "#5D3C54" }}>
-                      No orders yet — your first sparkle is a tap away.
-                    </span>
-                  )}
-                  {orders.map((o, i) => (
-                    <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "14px", padding: "16px 20px", border: "1px solid #F0E3EB", borderRadius: "20px" }}>
-                      <span style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                        <span style={{ fontFamily: "var(--serif)", fontSize: "18px" }}>
-                          {o.no}
-                        </span>
-                        <span style={{ fontSize: "12px", color: "#9C6E8E" }}>
-                          {o.meta}
-                        </span>
-                      </span>
-                      <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "5px" }}>
-                        <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: "18px", color: "#E0177A" }}>
-                          {o.total}
-                        </span>
-                        <span style={{ fontSize: "10px", letterSpacing: ".2em", textTransform: "uppercase", background: "#F3EEFB", color: "#7A5BC4", padding: "5px 10px", borderRadius: "999px" }}>
-                          {o.status}
-                        </span>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-                  <Link className="hv-dark" href="/#new" style={{ flex: "1", textAlign: "center", background: "#E0177A", color: "#FFFDFC", padding: "17px 24px", borderRadius: "999px", fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase" }}>
-                    Continue shopping
-                  </Link>
-                  <button className="hv-dark" onClick={signOut} style={{ border: "1px solid #2B1326", background: "transparent", color: "#2B1326", padding: "16px 24px", borderRadius: "999px", fontFamily: "var(--sans)", fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", cursor: "pointer" }}>
-                    Sign out
-                  </button>
-                </div>
-              </div>
-            )}
-            {showForm && (
               <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", padding: "6px", background: "#FBF1F5", borderRadius: "999px" }}>
                   <button onClick={toSignin} style={{ border: "none", padding: "13px", borderRadius: "999px", background: tabIn.bg, color: tabIn.fg, boxShadow: tabIn.sh, fontFamily: "var(--sans)", fontSize: "12px", letterSpacing: ".2em", textTransform: "uppercase", cursor: "pointer" }}>
@@ -309,7 +246,6 @@ export default function AccountView({ initialMode, next }) {
                   </button>
                 </span>
               </div>
-            )}
           </div>
         </div>
       </div>

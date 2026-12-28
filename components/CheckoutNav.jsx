@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function CheckoutNav() {
   return (
     <nav style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: "16px", padding: "20px clamp(20px,4vw,48px)", borderBottom: "1px solid #F0E3EB" }}>
-      <Link className="hv-pink-text" href="/cart" style={{ fontSize: "11px", letterSpacing: ".24em", textTransform: "uppercase", color: "#5D3C54" }}>
+      <Link className="hv-pink-text tap" href="/cart" style={{ fontSize: "11px", letterSpacing: ".24em", textTransform: "uppercase", color: "#5D3C54" }}>
         ← Bag
       </Link>
       <Link href="/" style={{ display: "flex", flexDirection: "column", alignItems: "center", color: "#2B1326", lineHeight: "1" }}>

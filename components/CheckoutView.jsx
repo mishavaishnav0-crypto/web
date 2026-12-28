@@ -6,6 +6,7 @@ import CheckoutNav from '@/components/CheckoutNav';
 import Flower from '@/components/Flower';
 import OrderDone from '@/components/OrderDone';
 import { FREE_DELIVERY_FROM, SHIPPING, rs, totals } from '@/lib/pricing';
+import { DELIVERY_TIME } from '@/lib/site';
 import { finishOrder, setPending, useStore } from '@/lib/store';
 
 const BLANK = { addr: '', area: '', city: 'Udaipur', pin: '' };
@@ -71,7 +72,7 @@ export default function CheckoutView({ onlinePay }) {
     const first = F.name.trim().split(' ')[0];
     const view = {
       headline: pickup ? first + ', your order is being polished' : first + ', your sparkle is on its way',
-      sub: pickup ? 'We’ll message you on ' + F.phone + ' when it’s ready — usually within 2 hours. Pick it up from our Shaktinagar store.' : 'Expect it at your door in 3–5 days. Please keep your order number.',
+      sub: pickup ? 'We’ll message you on ' + F.phone + ' when it’s ready — usually within 2 hours. Pick it up from our Shaktinagar store.' : 'Expect it at your door in ' + DELIVERY_TIME + '. Please keep your order number.',
       pay: pay === 'online' ? 'PhonePe' : pickup ? 'Pay at store' : 'Cash on delivery',
       where: pickup ? 'Store pickup · Shaktinagar' : 'To ' + F.area + ', ' + F.city,
       lines: sums.lines.map((l) => ({ img: l.img, name: l.name, qty: l.qty })),
@@ -134,7 +135,7 @@ export default function CheckoutView({ onlinePay }) {
   }));
   const homeShip = sums.sub - sums.disc >= FREE_DELIVERY_FROM ? 'Free' : rs(SHIPPING);
   const methods = [
-    opt(!pickup, { title: 'Home delivery', price: homeShip, sub: 'Delivered in 3–5 days anywhere in India', onClick: pick(setMethod, 'home') }),
+    opt(!pickup, { title: 'Home delivery', price: homeShip, sub: 'Delivered in ' + DELIVERY_TIME + ' anywhere in India', onClick: pick(setMethod, 'home') }),
     opt(pickup, { title: 'Store pickup', price: 'Free', sub: 'Ready in ~2 hours at Shaktinagar, Udaipur', onClick: pick(setMethod, 'pickup') }),
   ];
   const pays = [
@@ -192,7 +193,7 @@ export default function CheckoutView({ onlinePay }) {
                     </span>
                   </span>
                   {s.canEdit && (
-                    <button onClick={s.onEdit} style={{ border: "none", background: "transparent", padding: "8px 0", fontFamily: "var(--sans)", fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "#E0177A", cursor: "pointer", borderBottom: "1px solid #E0177A" }}>
+                    <button className="tap" onClick={s.onEdit} style={{ border: "none", background: "transparent", padding: "8px 0", fontFamily: "var(--sans)", fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "#E0177A", cursor: "pointer", borderBottom: "1px solid #E0177A" }}>
                       Edit
                     </button>
                   )}
@@ -239,7 +240,7 @@ export default function CheckoutView({ onlinePay }) {
                       </div>
                     )}
                     {s.hasFields && (
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "14px" }}>
+                      <div className="form-pair" style={{ display: "grid", gap: "14px" }}>
                         {s.fields.map((f, i) => (
                           <label key={i} style={{ gridColumn: f.span, display: "flex", flexDirection: "column", gap: "8px", minWidth: "0" }}>
                             <span style={{ display: "flex", justifyContent: "space-between", gap: "8px", fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "#5D3C54" }}>
@@ -270,7 +271,7 @@ export default function CheckoutView({ onlinePay }) {
               <span style={{ fontFamily: "var(--serif)", fontSize: "26px" }}>
                 Your bag
               </span>
-              <Link href="/cart" style={{ fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "#E0177A" }}>
+              <Link className="tap" href="/cart" style={{ fontSize: "11px", letterSpacing: ".22em", textTransform: "uppercase", color: "#E0177A" }}>
                 Edit
               </Link>
             </div>

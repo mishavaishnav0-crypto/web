@@ -11,7 +11,7 @@ export default function Hero() {
         </div>
         <div style={{ position: "absolute", inset: "0", background: "radial-gradient(ellipse at center,rgba(150,10,80,.28),rgba(150,10,80,0) 65%)" }}>
         </div>
-        <div style={{ position: "absolute", left: "-80px", top: "90px", width: "260px", height: "260px", pointerEvents: "none", opacity: ".75" }}>
+        <div className="hero-flower" style={{ position: "absolute", left: "-80px", top: "90px", width: "260px", height: "260px", pointerEvents: "none", opacity: ".75" }}>
           <Flower veins colors={['#FFFDFC', '#FFD3CA']} animation="spin 120s linear infinite" />
         </div>
         <div style={{ position: "absolute", right: "-60px", bottom: "40px", width: "300px", height: "300px", pointerEvents: "none", opacity: ".6" }}>
