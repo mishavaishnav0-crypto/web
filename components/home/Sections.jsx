@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Flower from '@/components/Flower';
 import PolicyLinks from '@/components/PolicyLinks';
 import { CATEGORIES, byId, inCat } from '@/lib/catalog';
-import { SHOP } from '@/lib/site';
+import { INSTAGRAM, SHOP } from '@/lib/site';
 
 const NUMS = ['I', 'II', 'III', 'IV', 'V'];
 const TINTS = ['#F8E6EE', '#F3EEFB', '#FFEDE9', '#F8E6EE', '#F3EEFB'];
@@ -251,14 +251,14 @@ export function InstagramCta() {
             follow the sparkle
           </span>
           <span style={{ fontFamily: "var(--serif)", fontSize: "clamp(26px,3vw,40px)" }}>
-            @k_pop_imitation_shop
+            @kpop_imitation_shop
           </span>
           <span style={{ fontSize: "15px", fontWeight: "300", lineHeight: "1.7", color: "#FFF0F4", maxWidth: "380px" }}>
             New stock, ring stacks and festive offers — first on Instagram. DM us to order.
           </span>
         </div>
         <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", position: "relative", justifyContent: "flex-end" }}>
-          <a className="hv-dark" href="https://instagram.com/k_pop_imitation_shop" style={{ background: "#FFFDFC", color: "#C41268", padding: "18px 34px", borderRadius: "999px", fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", fontWeight: "500" }}>
+          <a className="hv-dark" href={INSTAGRAM} style={{ background: "#FFFDFC", color: "#C41268", padding: "18px 34px", borderRadius: "999px", fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", fontWeight: "500" }}>
             Follow on Instagram
           </a>
         </div>
@@ -307,7 +307,7 @@ export function SiteFooter() {
           <span style={{ fontFamily: "var(--display)", fontSize: "11px", letterSpacing: ".3em", color: "#9C6E8E" }}>
             Connect
           </span>
-          <a href="https://instagram.com/k_pop_imitation_shop" style={{ color: "#5D3C54" }}>
+          <a href={INSTAGRAM} style={{ color: "#5D3C54" }}>
             Instagram
           </a>
           <a href={'tel:+91' + SHOP.phone} style={{ color: "#5D3C54" }}>

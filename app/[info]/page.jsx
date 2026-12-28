@@ -35,7 +35,7 @@ export default async function InfoPage({ params }) {
             <div><dt>Phone</dt><dd><a href={'tel:+91' + SHOP.phone}>{SHOP.phoneText}</a></dd></div>
             <div><dt>Email</dt><dd><a href={'mailto:' + SHOP.email}>{SHOP.email}</a></dd></div>
             <div><dt>Address</dt><dd>{SHOP.address}</dd></div>
-            <div><dt>Instagram</dt><dd><a href={INSTAGRAM}>@k_pop_imitation_shop</a></dd></div>
+            <div><dt>Instagram</dt><dd><a href={INSTAGRAM}>@kpop_imitation_shop</a></dd></div>
           </dl>
         )}
         {p.sections.map(([heading, body]) => (
