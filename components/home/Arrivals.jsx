@@ -1,19 +1,14 @@
 'use client';
-import Image from 'next/image';
-import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Flower from '@/components/Flower';
+import ProductCard from '@/components/ProductCard';
 import Toast from '@/components/Toast';
 import { CATEGORIES, products as catalog } from '@/lib/catalog';
-import { rs } from '@/lib/pricing';
-import { addToCart, toggleLike, useStore } from '@/lib/store';
 import { useToast } from '@/lib/useToast';
 
 export default function Arrivals() {
-  const store = useStore();
   const trackRef = useRef(null);
   const [tab, setTab] = useState('All');
-  const [added, setAdded] = useState({});
   const [prog, setProg] = useState(0);
   const [toast, showToast] = useToast(2200);
 
@@ -35,17 +30,7 @@ export default function Arrivals() {
   const prev = () => scroll(-1);
   const next = () => scroll(1);
 
-  const products = catalog.filter((p) => tab === 'All' || p.cat === tab).map((p) => ({
-    ...p,
-    heart: store.liked[p.id] ? '♥' : '♡',
-    cta: added[p.id] ? 'Added ✦' : 'Add to bag',
-    onLike: () => toggleLike(p.id),
-    onAdd: () => {
-      addToCart(p.id);
-      setAdded((a) => ({ ...a, [p.id]: true }));
-      showToast(p.name + ' added to your bag');
-    },
-  }));
+  const products = catalog.filter((p) => tab === 'All' || p.cat === tab);
   const tabs = ['All', ...CATEGORIES.map((c) => c.name)].map((label) => {
     const on = label === tab;
     return { label, bg: on ? '#E0177A' : 'transparent', fg: on ? '#FFFDFC' : '#5D3C54', sh: on ? '0 8px 20px -8px rgba(224,23,122,.6)' : 'none', onClick: () => setTab(label) };
@@ -90,34 +75,8 @@ export default function Arrivals() {
           </div>
         </div>
         <div ref={trackRef} className="track mi-stagger" onScroll={onScroll} style={{ display: "flex", gap: "24px", overflowX: "auto", scrollSnapType: "x mandatory", scrollbarWidth: "none", padding: "8px 5vw 24px", scrollPaddingLeft: "5vw" }}>
-          {products.map((p, i) => (
-            <article key={tab + p.id} className="hv-lift" style={{ flex: "0 0 clamp(240px,24vw,330px)", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: "16px", background: "#FFFDFC", border: "1px solid #F0E3EB", borderRadius: "28px", padding: "12px 12px 22px", boxShadow: "0 18px 40px -28px rgba(160,30,100,.35)" }}>
-              <div style={{ position: "relative", aspectRatio: "4/5", borderRadius: "20px", overflow: "hidden", background: "#F8EEF2" }}>
-                <Link href={p.href} style={{ display: "block", width: "100%", height: "100%" }}>
-                  <Image className="hv-zoom" src={p.img} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 1s ease" }} width={700} height={700} sizes="(max-width: 700px) 100vw, 400px" />
-                </Link>
-                <span style={{ position: "absolute", left: "14px", top: "14px", fontSize: "10px", letterSpacing: ".24em", textTransform: "uppercase", color: "#FFFDFC", background: "#E0177A", padding: "7px 12px", borderRadius: "999px", pointerEvents: "none" }}>
-                  New
-                </span>
-                <button onClick={p.onLike} aria-label="Wishlist" aria-pressed={p.heart === '♥'} style={{ position: "absolute", right: "12px", top: "12px", width: "42px", height: "42px", borderRadius: "50%", border: "none", background: "#FFFDFC", color: "#E0177A", fontSize: "18px", cursor: "pointer", display: "grid", placeItems: "center", boxShadow: "0 6px 16px rgba(43,19,38,.12)" }}>
-                  <span key={p.heart} className="mi-heart">{p.heart}</span>
-                </button>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "6px", textAlign: "center", padding: "0 8px" }}>
-                <span style={{ fontSize: "10.5px", letterSpacing: ".26em", textTransform: "uppercase", color: "#8E6FC9" }}>
-                  {p.cat}
-                </span>
-                <Link className="hv-pink-text" href={p.href} style={{ fontFamily: "var(--serif)", fontSize: "21px", lineHeight: "1.2", color: "#2B1326" }}>
-                  {p.name}
-                </Link>
-                <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: "18px", color: "#E0177A" }}>
-                  {rs(p.price)}
-                </span>
-              </div>
-              <button className="hv-pink" onClick={p.onAdd} style={{ margin: "0 8px", border: "1px solid #2B1326", background: "transparent", color: "#2B1326", padding: "13px", borderRadius: "999px", fontFamily: "var(--sans)", fontSize: "11px", letterSpacing: ".24em", textTransform: "uppercase", cursor: "pointer" }}>
-                <span key={p.cta} className="mi-tick">{p.cta}</span>
-              </button>
-            </article>
+          {products.map((p) => (
+            <ProductCard key={tab + p.id} product={p} onAdded={showToast} style={{ flex: "0 0 clamp(240px,24vw,330px)", scrollSnapAlign: "start" }} />
           ))}
         </div>
         <div style={{ maxWidth: "1440px", margin: "20px auto 0", padding: "0 5vw", display: "flex", alignItems: "center", gap: "18px" }}>

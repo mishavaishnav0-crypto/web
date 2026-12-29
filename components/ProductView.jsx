@@ -65,8 +65,7 @@ export default function ProductView({ id }) {
   const more = sib.filter((x) => x.id !== p.id).map(card);
   const browse = CATEGORIES.map((c, ci) => {
     const here = ci === p.ci;
-    const cover = byId(c.cover);
-    return { label: c.name, num: NUMS[ci], img: cover.img, href: here ? sib[(si + 1) % sib.length].href : cover.href, meta: here ? 'You’re here · next →' : inCat(ci).length + ' styles →', bd: here ? '#E0177A' : '#F0E3EB', bg: here ? '#FBF1F5' : '#FFFDFC' };
+    return { label: c.name, num: NUMS[ci], img: byId(c.cover).img, href: c.href, meta: 'See ' + inCat(ci).length + ' styles →', bd: here ? '#E0177A' : '#F0E3EB', bg: here ? '#FBF1F5' : '#FFFDFC' };
   });
   const prev = products[(p.i - 1 + products.length) % products.length];
   const next = products[(p.i + 1) % products.length];
@@ -81,7 +80,7 @@ export default function ProductView({ id }) {
           <span>
             /
           </span>
-          <Link href="/#collections" style={{ color: "#9C6E8E" }}>
+          <Link href={CATEGORIES[p.ci].href} style={{ color: "#9C6E8E" }}>
             {p.cat}
           </Link>
           <span>
@@ -261,7 +260,7 @@ export default function ProductView({ id }) {
                 {catLower}
               </em>
             </h2>
-            <Link className="tap" href="/#new" style={{ fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", color: "#2B1326", borderBottom: "1px solid #E0177A", paddingBottom: "4px" }}>
+            <Link className="tap" href={CATEGORIES[p.ci].href} style={{ fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", color: "#2B1326", borderBottom: "1px solid #E0177A", paddingBottom: "4px" }}>
               View all
             </Link>
           </div>

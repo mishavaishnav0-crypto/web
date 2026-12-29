@@ -122,8 +122,7 @@ export function GardenEdit() {
 export function Collections() {
   const cats = CATEGORIES.map((c, i) => {
     const big = i === 0;
-    const cover = byId(c.cover);
-    return { ...c, num: NUMS[i], tint: TINTS[i], img: cover.img, href: cover.href, count: inCat(i).length + ' styles', col: big ? 'span 2' : 'span 1', row: big ? 'span 2' : 'span 1', nameSize: big ? 'clamp(40px,4.4vw,64px)' : 'clamp(18px,1.7vw,22px)', noteSize: big ? '32px' : '0px' };
+    return { ...c, num: NUMS[i], tint: TINTS[i], img: byId(c.cover).img, count: inCat(i).length + ' styles', col: big ? 'span 2' : 'span 1', row: big ? 'span 2' : 'span 1', nameSize: big ? 'clamp(40px,4.4vw,64px)' : 'clamp(18px,1.7vw,22px)', noteSize: big ? '32px' : '0px' };
   });
   return (
     <section id="collections" style={{ position: "relative", maxWidth: "1440px", margin: "0 auto", padding: "clamp(80px,9vw,140px) 5vw" }}>
@@ -146,7 +145,7 @@ export function Collections() {
           </h2>
         </div>
         <p style={{ margin: "0", maxWidth: "360px", fontSize: "16px", lineHeight: "1.8", fontWeight: "300", color: "#5D3C54", textWrap: "pretty" }}>
-          From dainty studs to layered chains — every collection carries the same anti-tarnish finish. Tap one to see its newest pieces.
+          From dainty studs to layered chains — every collection carries the same anti-tarnish finish. Tap one to see every piece.
         </p>
       </div>
       <div className="col-grid reveal-kids" style={{ display: "grid", gridAutoFlow: "dense", gap: "clamp(14px,1.6vw,22px)" }}>
@@ -172,7 +171,7 @@ export function Collections() {
                   {c.name}
                 </span>
               </div>
-              <Link className="hv-pink" href={c.href} style={{ pointerEvents: "auto", flex: "0 0 auto", width: "50px", height: "50px", borderRadius: "50%", background: "#FFFDFC", color: "#E0177A", display: "grid", placeItems: "center", fontSize: "18px" }}>
+              <Link className="hv-pink" href={c.href} aria-label={'See all ' + c.name} style={{ pointerEvents: "auto", flex: "0 0 auto", width: "50px", height: "50px", borderRadius: "50%", background: "#FFFDFC", color: "#E0177A", display: "grid", placeItems: "center", fontSize: "18px" }}>
                 <span className="mi-arrow">→</span>
               </Link>
             </div>
@@ -287,21 +286,7 @@ export function SiteFooter() {
           <span style={{ fontFamily: "var(--display)", fontSize: "11px", letterSpacing: ".3em", color: "#9C6E8E" }}>
             Shop
           </span>
-          <a href="#new" style={{ color: "#5D3C54" }}>
-            Chain Pendants
-          </a>
-          <a href="#new" style={{ color: "#5D3C54" }}>
-            Chain Bracelets
-          </a>
-          <a href="#new" style={{ color: "#5D3C54" }}>
-            Stud Earrings
-          </a>
-          <a href="#new" style={{ color: "#5D3C54" }}>
-            Hoop Earrings
-          </a>
-          <a href="#new" style={{ color: "#5D3C54" }}>
-            Drop Earrings
-          </a>
+          {CATEGORIES.map((c) => <Link key={c.slug} href={c.href} style={{ color: "#5D3C54" }}>{c.name}</Link>)}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", fontWeight: "300", color: "#5D3C54" }}>
           <span style={{ fontFamily: "var(--display)", fontSize: "11px", letterSpacing: ".3em", color: "#9C6E8E" }}>

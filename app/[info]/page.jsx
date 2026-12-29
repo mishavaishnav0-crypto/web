@@ -32,6 +32,7 @@ export default async function InfoPage({ params }) {
         {p.info === 'contact' && (
           <dl className="info-card">
             <div><dt>Shop</dt><dd>{SHOP.name}</dd></div>
+            <div><dt>Payments received by</dt><dd>{SHOP.payee}</dd></div>
             <div><dt>Phone</dt><dd><a href={'tel:+91' + SHOP.phone}>{SHOP.phoneText}</a></dd></div>
             <div><dt>Email</dt><dd><a href={'mailto:' + SHOP.email}>{SHOP.email}</a></dd></div>
             <div><dt>Address</dt><dd>{SHOP.address}</dd></div>

@@ -4,7 +4,7 @@ import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import MiniFooter from '@/components/MiniFooter';
 import ProductView from '@/components/ProductView';
-import { bySlug, products } from '@/lib/catalog';
+import { CATEGORIES, bySlug, products } from '@/lib/catalog';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const dynamicParams = false;
@@ -38,7 +38,8 @@ export default async function ProductPage({ params }) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: p.name, item: url },
+      { '@type': 'ListItem', position: 2, name: p.cat, item: SITE_URL + CATEGORIES[p.ci].href },
+      { '@type': 'ListItem', position: 3, name: p.name, item: url },
     ],
   };
   return (
