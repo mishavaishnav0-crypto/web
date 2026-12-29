@@ -1,9 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { adminReady } from '@/lib/admin';
-import { emailReady, whatsappReady } from '@/lib/alerts';
+import { whatsappReady } from '@/lib/alerts';
 import { byId } from '@/lib/catalog';
 import { SHOP_STATUSES, VIEWS, dbReady, listOrders, orderStats } from '@/lib/db';
+import { emailReady } from '@/lib/mail';
 import { phonepeReady } from '@/lib/phonepe';
 import { rs } from '@/lib/pricing';
 import { signOut } from './actions';

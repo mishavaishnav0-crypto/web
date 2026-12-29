@@ -194,6 +194,33 @@ main { animation: page-in .35s ease-out; }
 .policy-links a { padding: 4px 0; color: #5D3C54; }
 .policy-links a:hover { color: #E0177A; }
 
+/* One-time code sign-in */
+.otp { display: grid; gap: 26px; font-size: 16px; line-height: 1.6; color: #5D3C54; }
+.otp :is(h1, p) { margin: 0; }
+.otp h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 4.2vw, 54px); line-height: 1.05; letter-spacing: -.02em; color: #2B1326; }
+.otp h1 + p { margin-top: 14px; overflow-wrap: anywhere; }
+.otp b { font-weight: 500; color: #2B1326; }
+.otp-script { font-family: var(--script); font-size: clamp(46px, 5vw, 60px); line-height: .95; color: #E0177A; }
+.otp form { display: grid; gap: 8px; }
+.otp label { color: #2B1326; }
+.otp input { width: 100%; min-height: 58px; padding: 0 20px; border: 1px solid #E6D3DF; border-radius: 16px; background: #FFFDFC; color: #2B1326; font-family: var(--sans); font-size: 17px; outline: none; }
+.otp input[aria-invalid='true'] { border-color: #C2334A; }
+.otp .otp-code { font-size: 28px !important; letter-spacing: .4em; text-align: center; text-indent: .4em; }
+.otp-code::placeholder { color: #E6D3DF; }
+.otp .otp-error { min-height: 24px; font-size: 15px; color: #B3243C; }
+.otp button { font-family: var(--sans); cursor: pointer; }
+.otp-main { min-height: 58px; border: none; border-radius: 999px; background: #D3126F; color: #FFFDFC; font-size: 16px; font-weight: 500; }
+.otp button:disabled { cursor: default; opacity: .7; }
+.otp-links { display: flex; justify-content: space-between; gap: 12px; }
+.otp-links button { min-height: 44px; padding: 0; border: none; background: transparent; color: #C41268; font-size: 15px; }
+.otp-links button:disabled { color: #875B7A; opacity: 1; }
+.otp-or { display: flex; align-items: center; gap: 14px; color: #875B7A; }
+.otp-or::before, .otp-or::after { content: ''; flex: 1; height: 1px; background: #F0E3EB; }
+.otp-guest { padding: 15px; border: 1px solid #E6D3DF; border-radius: 999px; text-align: center; color: #2B1326; }
+.pf-email { display: grid; gap: 2px; }
+.pf-email strong { font-weight: 500; color: #2B1326; overflow-wrap: anywhere; }
+.pf-email small { font-size: 14px; color: #875B7A; }
+
 /* Customer profile */
 .pf { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: start; gap: clamp(28px, 4vw, 60px); max-width: 1140px; min-height: 60vh; margin: 0 auto; padding: clamp(30px, 5vw, 64px) 5vw 20px; font-size: 16px; line-height: 1.5; color: #5D3C54; }
 .pf :is(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; }

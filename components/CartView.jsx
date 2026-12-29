@@ -63,7 +63,7 @@ export default function CartView() {
   const onNote = (e) => setExtras({ note: e.target.value });
   const t = { sub: rs(sums.sub), disc: rs(sums.disc), hasDisc: sums.disc > 0, promo: sums.promo, gift: rs(sums.gift), ship: sums.ship ? rs(sums.ship) : 'Free', total: rs(sums.total) };
   const guest = !user;
-  const checkoutHref = user ? '/checkout' : '/account?mode=signin&next=checkout';
+  const checkoutHref = user ? '/checkout' : '/account?next=checkout';
   const checkoutLabel = user ? 'Checkout · ' + t.total : 'Sign in to checkout';
   const inBag = new Set(lines.map((l) => l.id));
   const extras = products.filter((p) => p.price <= 150 && !inBag.has(p.id)).slice(0, 5).map((p) => ({ ...p, price: rs(p.price), onAdd: () => addToCart(p.id) }));

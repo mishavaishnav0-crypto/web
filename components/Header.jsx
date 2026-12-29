@@ -12,7 +12,7 @@ export default function Header({ variant = 'bar', accountHref = '/account' }) {
   const nav = useRef(null);
   const burger = useRef(null);
   const close = () => setOpen(false);
-  const who = store.user ? 'Hi, ' + store.user.name.split(' ')[0] : 'Sign in';
+  const who = !store.user ? 'Sign in' : store.user.name ? 'Hi, ' + store.user.name.split(' ')[0] : 'My account';
 
   useEffect(() => {
     if (!open) return;

@@ -7,7 +7,7 @@ import Flower from '@/components/Flower';
 import OrderDone from '@/components/OrderDone';
 import { FREE_DELIVERY_FROM, SHIPPING, rs, totals } from '@/lib/pricing';
 import { DELIVERY_TIME } from '@/lib/site';
-import { finishOrder, setPending, useStore } from '@/lib/store';
+import { finishOrder, saveDetails, setPending, useStore } from '@/lib/store';
 
 const BLANK = { addr: '', area: '', city: 'Udaipur', pin: '' };
 const NUMS = ['I', 'II', 'III'];
@@ -76,8 +76,8 @@ export default function CheckoutView({ onlinePay }) {
       pay: pay === 'online' ? 'PhonePe' : pickup ? 'Pay at store' : 'Cash on delivery',
       where: pickup ? 'Store pickup · Shaktinagar' : 'To ' + F.area + ', ' + F.city,
       lines: sums.lines.map((l) => ({ img: l.img, name: l.name, qty: l.qty })),
-      accountHref: user ? '/account' : '/account?mode=signup',
-      accountLabel: user ? 'View my orders' : 'Create an account',
+      accountHref: '/account',
+      accountLabel: user ? 'View my orders' : 'Sign in to track it',
     };
     const record = { date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), count: sums.count, total: sums.total, method };
     const online = pay === 'online';
@@ -95,6 +95,8 @@ export default function CheckoutView({ onlinePay }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error);
+      // First order: remember the name and phone for next time.
+      if (user && !user.name) saveDetails({ name, phone }).catch(() => {});
       const saved = { ...record, no: data.orderId, total: data.total };
       if (online) {
         setPending({ no: data.orderId, view, record: saved });

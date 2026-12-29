@@ -70,5 +70,8 @@ test('orders are saved once and payments only move forward', { skip: !url && 'TE
   // The customer's list never includes personal details.
   const [seen] = await orderProgress([cash, 'KP-000000000000']);
   assert.equal(seen.status, 'shipped');
+  assert.deepEqual((await orderProgress([], 't@example.com')).map((o) => o.order_no).sort(), [cash, unpaid].sort());
+  assert.deepEqual(await orderProgress([], 'other@example.com'), []);
+  assert.deepEqual(await orderProgress([]), []);
   for (const k of ['customer_name', 'phone', 'email', 'address', 'gift_note']) assert.ok(!(k in seen), k);
 });

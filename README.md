@@ -21,7 +21,7 @@ Canonical links, the sitemap and structured data use the Vercel production domai
 
 - `lib/catalog.js` – products and prices (single source)
 - `lib/pricing.js` – totals, delivery, promo codes
-- `lib/store.js` – bag, wishlist, account and orders, saved in the visitor's browser
+- `lib/store.js` – bag, wishlist and recent order numbers, saved in the visitor's browser
 
 ## Orders database
 
@@ -38,6 +38,12 @@ To include the database tests, run `TEST_DATABASE_URL=postgres://... npm test` w
 Set `ADMIN_PASSWORD` (at least 12 characters) in Vercel and redeploy, then open `/admin`. It lists orders and moves them from new to packed, shipped and completed. Completing a cash order also marks the cash as received. Changing the password signs everyone out.
 
 Pack only orders shown as **New**. Orders under **Not paid** have no confirmed payment; **Check payment** asks PhonePe again.
+
+## Customer sign-in
+
+Customers sign in with a 6-digit code sent to their email; there are no passwords. It needs `DATABASE_URL`, `GMAIL_USER` and `GMAIL_APP_PASSWORD` (see below). Its tables are created on first use. Without Gmail, customers can still order as guests.
+
+A code works once, for 10 minutes and 5 tries. Limits: one code a minute and 5 an hour per email, 30 an hour per network, and 300 a day in total, because Gmail allows about 500 emails a day.
 
 ## New order alerts
 
@@ -96,4 +102,3 @@ Until all four and `DATABASE_URL` are set, checkout offers only cash on delivery
 
 - Alerts are tried twice at most, then logged as `[alerts]`. `/admin` always has every order.
 - If a customer pays and closes the browser before returning to the site, the order stays under **Not paid**, with no alert, until someone presses **Check payment**.
-- Customer sign-in is a demo; passwords are not checked. The profile shows orders placed in that browser, with their live status, so they don't follow the customer to another device.
